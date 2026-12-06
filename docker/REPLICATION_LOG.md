@@ -140,7 +140,8 @@ RSS is the peak resident memory of the node in MB.
 ## How to reproduce
 
 ```bash
-cd /data/ecervera/OSRR/RAL/2026/repos/Liansheng-Wang__Super-LIO
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/Liansheng-Wang__Super-LIO.git
+cd Liansheng-Wang__Super-LIO
 docker build --progress=plain -t osrr/liansheng-wang__super-lio:demo .
 mkdir -p ntu_data
 docker run --rm -v $PWD/ntu_data:/data osrr/liansheng-wang__super-lio:demo /superlio/docker/fetch_ntu.sh eee_01 nya_01
