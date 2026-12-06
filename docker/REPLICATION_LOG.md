@@ -4,23 +4,23 @@ year: 2026
 repo: Liansheng-Wang__Super-LIO
 url: https://github.com/Liansheng-Wang/Super-LIO
 commit: f89f48d
-paper: Super-LIO: A Robust and Efficient LiDAR-Inertial Odometry System With a Compact Mapping Strategy
+paper: "Super-LIO: A Robust and Efficient LiDAR-Inertial Odometry System With a Compact Mapping Strategy"
 languages: C++
 ros: ROS 2 Humble
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, docker/entrypoint.sh, docker/fetch_ntu.sh, docker/run_demo.sh, docker/record_odom.py, docker/eval_ate.py, docker/fastlio_ntu.yaml, docker/fastdds.xml, docker/livox_ros_driver2/ (msg-only stub)
 base_image: ros:humble
-gpu_required: no
+gpu_required: "no"
 data: downloaded NTU VIRAL eee_01 + nya_01 (official Hugging Face mirror Yuan-Shenghai/NTU-VIRAL-DATASET, 4.5 + 4.3 GB zips, no account) -> LiDAR+IMU ROS 2 bags (3.0 GB each) + Leica ground truth CSV
 demo: replays an NTU VIRAL ROS 2 bag through Super-LIO and FAST-LIO2 (ROS2 branch, paper settings), records odometry, peak RSS and per-scan time, computes ATE vs Leica ground truth
 run_command: docker build -t osrr/liansheng-wang__super-lio:demo . && docker run --rm -v $PWD/ntu_data:/data osrr/liansheng-wang__super-lio:demo /superlio/docker/fetch_ntu.sh eee_01 && docker run --rm --name osrr_superlio -e ROS_DOMAIN_ID=265 -v $PWD/ntu_data:/data osrr/liansheng-wang__super-lio:demo
 result: success
-result_detail: NTU eee_01/nya_01 at 1x: Super-LIO ATE 0.115/0.062 m (paper 0.119/0.069), 2.24/2.04 ms per scan (paper ntu 2.80), peak RSS 124/90 MB; FAST-LIO2 ATE 0.148/0.066 m (paper 0.079/0.063), 13.7/8.6 ms (paper 8.95), 273/182 MB; Super-LIO at 5x: 0.121/0.062 m, 3.2/3.0 ms; RESULT: PASS
+result_detail: "NTU eee_01/nya_01 at 1x: Super-LIO ATE 0.115/0.062 m (paper 0.119/0.069), 2.24/2.04 ms per scan (paper ntu 2.80), peak RSS 124/90 MB; FAST-LIO2 ATE 0.148/0.066 m (paper 0.079/0.063), 13.7/8.6 ms (paper 8.95), 273/182 MB; Super-LIO at 5x: 0.121/0.062 m, 3.2/3.0 ms; RESULT: PASS"
 fixes: livox_ros_driver2 replaced by a message-only stub package; FastDDS profile with domainIDGain=100 (ROS_DOMAIN_ID 265 > 232 overflows RTPS ports) and 8 MB SHM segment; FAST-LIO2 ROS2 port subscription queues enlarged (IMU depth 10 -> 2000, LiDAR best-effort 5 -> reliable 100), otherwise it dropped IMU messages and diverged on eee_01; nested zip handling for nya_01; FAST-LIO fetched as pinned codeload tarballs (git clone was very slow)
 image_size: 2.94 GB
 build_minutes: 13
 work_minutes: 85
-date: 2026-12-06
+date: "2026-12-06"
 ---
 
 ## Summary
